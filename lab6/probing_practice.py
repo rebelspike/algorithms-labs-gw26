@@ -38,8 +38,17 @@ def linear_probe_insert(table, key, value):
     change table.size) and return (slot, probes).
   - If the loop finishes without finding a slot, raise OverflowError("Hash table is full").
   """
-  # TODO 3.2A: Probe along probe_index(key, i, table.capacity) to insert or update [key, value].
-  raise NotImplementedError("Complete linear_probe_insert")
+  for i in range(table.capacity):
+    slot = probe_index(key, i, table.capacity)
+    entry = table.slots[slot]
+    if entry is None:
+      table.slots[slot] = [key, value]
+      table.size += 1
+      return slot, i + 1
+    if entry[0] == key:
+      entry[1] = value
+      return slot, i + 1
+  raise OverflowError("Hash table is full")
 
 
 def linear_probe_lookup(table, key):
@@ -51,8 +60,14 @@ def linear_probe_lookup(table, key):
   - If table.slots[slot][0] == key: return (table.slots[slot][1], probes).
   - If all slots are checked without a match, return (None, table.capacity).
   """
-  # TODO 3.2B: Trace the linear probe path and stop on key match or empty slot (None).
-  raise NotImplementedError("Complete linear_probe_lookup")
+  for i in range(table.capacity):
+    slot = probe_index(key, i, table.capacity)
+    entry = table.slots[slot]
+    if entry is None:
+      return None, i + 1
+    if entry[0] == key:
+      return entry[1], i + 1
+  return None, table.capacity
 
 
 if __name__ == "__main__":

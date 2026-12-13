@@ -25,11 +25,11 @@ at different ancestors.
 | `avl_practice.py` | Implement `avl_delete` and complete the rebalancing loop; rotation functions from Lab 4 are provided |
 | `lab_checks.py` | Provided checks and profiling demonstration; do not edit |
 
-- [ ] Part 1: AVL deletion strategy, rebalancing pass conceptual understanding
-- [ ] Part 2: Deletion traces (single rotation, double rotation, multiple rotations)
-- [ ] Part 3: Implement `avl_delete` with post-deletion rebalancing
-- [ ] Part 4: Analyze and compare insertion vs. deletion cost
-- [ ] Run the practice file and resolve all failed checks.
+- [x] Part 1: AVL deletion strategy, rebalancing pass conceptual understanding
+- [x] Part 2: Deletion traces (single rotation, double rotation, multiple rotations)
+- [x] Part 3: Implement `avl_delete` with post-deletion rebalancing
+- [x] Part 4: Analyze and compare insertion vs. deletion cost
+- [x] Run the practice file and resolve all failed checks.
 
 Keep the function names and parameters unchanged. The provided checks inspect
 pointer identities, in-order traversals, parent references, node heights, and
@@ -101,12 +101,16 @@ have a different height, creating imbalances higher up.
 - What happens when the target node has 1 child?
 - What happens when the target node has 2 children, and why is the in-order successor used?
 
+Remove a leaf directly. Replace a one-child node with its child. For two children, transplant the in-order successor to preserve BST order.
+
 ### 1.2 Short answer: Height change after deletion
 
 **TODO 1.2:** When you delete a leaf node from an AVL tree:
 - Does the leaf's parent's height change? By how much?
 - Can the grandparent's height change?
 - Can the imbalance propagate to the root?
+
+The parent can keep its height or lose one level. The height change can reach the grandparent, and imbalance can propagate to the root.
 
 ---
 
@@ -140,8 +144,16 @@ Start with this AVL tree:
 | Step | Action | Tree state | Unbalanced node | BF | Signature | Rotation | Notes |
 |---|---|---|---|---|---|---|---|
 | 1 | Delete 40 | 40 is removed (leaf) | - | - | - | - | Tree now has 30 root, 20 left, nothing right |
-| 2 | Rebalance from 30 | TODO | TODO | TODO | TODO | TODO | TODO |
-| 3 | After rotation | TODO | TODO | TODO | - | - | Final state |
+| 2 | Rebalance from 30 | 30 → left 20 → left 10 | 30 | +2 | LL | Right rotate at 30 | 20 has BF +1 |
+| 3 | After rotation | 20 with left 10 and right 30 | None | 0 at each node | - | - | Final state |
+
+```text
+   20
+  /  \
+10    30
+```
+
+In-order: `[10, 20, 30]`.
 
 ### 2.2 Trace: Double rotation after deletion
 
@@ -153,7 +165,7 @@ Start with this AVL tree:
     \
     20
 ```
-(All nodes balanced: 30 has BF=0, 10 has BF=-1, others BF=0.)
+(All nodes balanced: 30 has BF=+1, 10 has BF=-1, others BF=0.)
 
 **TODO 2.2:** Delete key `40` from this tree. Trace the rebalancing:
 
@@ -166,8 +178,16 @@ Start with this AVL tree:
 
 | Step | Action | Current node | BF before | Signature | Rotation applied | BF after |
 |---|---|---|---|---|---|---|
-| 1 | Delete 40 | 30 | TODO | TODO | TODO | TODO |
+| 1 | Delete 40 | 30 | +2 | LR | Left at 10, then right at 30 | 0 |
 | 2 | Verify final | - | - | - | - | - |
+
+```text
+   20
+  /  \
+10    30
+```
+
+Node 10 was right-heavy (BF −1). Final in-order: `[10, 20, 30]`.
 
 ### 2.3 Trace: Two-child deletion with rebalancing
 
@@ -194,8 +214,10 @@ Trace the rebalancing:
 
 | Step | Current node | BF | Imbalanced? | Violation | Rotation applied |
 |---|---|---|---|---|---|
-| 1 | (after replacing 30 with 40) | TODO | TODO | TODO | TODO |
-| 2 | (if needed, continue up) | TODO | TODO | TODO | TODO |
+| 1 | 40 (replaces 30) | +2 | Yes | LL | Right at 40 |
+| 2 | 50 | 0 | No | None | None |
+
+Final tree: root 50, with children 20 and 70. Node 20 has children 10 and 40, and 70 has right child 80.
 
 ---
 
@@ -229,6 +251,7 @@ Provided helpers (already implemented):
 
 ```bash
 python3 avl_practice.py
+python3 lab_checks.py
 ```
 
 ---
@@ -239,6 +262,8 @@ Once deletion is working, the test suite runs a profiling experiment:
 insert and delete 1000 random keys into an AVL tree,
 measuring the number of rotations triggered by each operation.
 
+A seeded run with 1,000 keys used 728 single rotations during insertion and 363 during deletion. One deletion needed four rotations. The totals depend on the operation order.
+
 ### 4.1 Short answer: Why is deletion costlier?
 
 **TODO 4.1:** Based on your implementation and understanding of the algorithm:
@@ -247,6 +272,10 @@ measuring the number of rotations triggered by each operation.
    whereas a single insertion triggers at most one rotation?
 2. What property of rotations ensures that insertion stops after one fix?
 3. Does a deletion ever need to rebalance higher than the root? Explain.
+
+1. A repaired subtree can still lose one level, leaving a higher ancestor unbalanced.
+2. Insertion rotations restore the subtree's height to its pre-insertion value.
+3. No. The root has no parent.
 
 ### 4.2 Short answer: Real-world implications
 
@@ -257,6 +286,9 @@ in an AVL tree (e.g., a priority queue or cache).
 2. If deletions become a bottleneck, what alternative data structure (from this course)
    might handle deletions more efficiently?
 
+1. Deletions can be slower because they may rotate at multiple ancestors. Both take O(log n) worst-case time.
+2. A binary heap works for priority-queue root deletions. A hash table works for key-based cache deletions if order is unnecessary.
+
 ---
 
 ## Final check
@@ -265,6 +297,7 @@ Run the practice file from within the `lab5/` directory:
 
 ```bash
 python3 avl_practice.py
+python3 lab_checks.py
 ```
 
 - Any unfinished function reports `[TODO]`.

@@ -9,8 +9,14 @@ def min_heapify_down(arr, i, heap_size):
   An empty heap with i = 0 is allowed and requires no action.
   Indices heap_size onward are outside the heap and must not change.
   """
-  # TODO 4.2B: Follow the sift-down pseudocode. Check bounds before indexing.
-  raise NotImplementedError("Complete min_heapify_down")
+  while 2 * i + 1 < heap_size:
+    child = 2 * i + 1
+    if child + 1 < heap_size and arr[child + 1] < arr[child]:
+      child += 1
+    if not (arr[child] < arr[i]):
+      break
+    arr[i], arr[child] = arr[child], arr[i]
+    i = child
 
 
 def build_min_heap(arr):
@@ -23,8 +29,8 @@ def heap_sort(arr):
   """Sort arr in descending order in place and return the same list."""
   build_min_heap(arr)
   for end in range(len(arr) - 1, 0, -1):
-    # TODO 4.3A: Move the minimum to end and repair the smaller active heap.
-    raise NotImplementedError("Complete the heap_sort loop")
+    arr[0], arr[end] = arr[end], arr[0]
+    min_heapify_down(arr, 0, end)
   return arr
 
 

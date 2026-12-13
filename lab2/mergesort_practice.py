@@ -7,8 +7,18 @@ def merge(left, right):
   Preserve duplicates. On equal values, take from left first.
   Use indices; do not remove items from the input lists.
   """
-  # TODO 3.2: Compare current elements, then copy any remaining elements.
-  raise NotImplementedError("Complete merge")
+  merged = []
+  i = j = 0
+  while i < len(left) and j < len(right):
+    if left[i] <= right[j]:
+      merged.append(left[i])
+      i += 1
+    else:
+      merged.append(right[j])
+      j += 1
+  merged.extend(left[i:])
+  merged.extend(right[j:])
+  return merged
 
 
 def merge_sort(arr):

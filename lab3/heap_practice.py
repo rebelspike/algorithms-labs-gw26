@@ -8,8 +8,14 @@ def max_heapify_down(arr, i, heap_size):
   0 <= i < heap_size and i's child subtrees are already max-heaps.
   Indices heap_size onward are outside the active heap and must not change.
   """
-  # TODO 1.3A: Follow the max-heap sift-down pseudocode. Check bounds before indexing.
-  raise NotImplementedError("Complete max_heapify_down")
+  while 2 * i + 1 < heap_size:
+    child = 2 * i + 1
+    if child + 1 < heap_size and arr[child + 1] > arr[child]:
+      child += 1
+    if not (arr[child] > arr[i]):
+      break
+    arr[i], arr[child] = arr[child], arr[i]
+    i = child
 
 
 def build_max_heap(arr):
@@ -22,8 +28,8 @@ def heap_sort(arr):
   """Sort arr in ascending order in place and return the same list object."""
   build_max_heap(arr)
   for end in range(len(arr) - 1, 0, -1):
-    # TODO 1.3B: Swap root with end, then repair the reduced active heap of size end.
-    raise NotImplementedError("Complete the heap_sort loop")
+    arr[0], arr[end] = arr[end], arr[0]
+    max_heapify_down(arr, 0, end)
   return arr
 
 

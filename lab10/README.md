@@ -23,8 +23,8 @@ algorithm.
 | `min_priority_queue.py` | Provided priority queue |
 | `lab_checks.py` | Provided automated checks |
 
-- [ ] Part 1: Trace and implement Prim's algorithm.
-- [ ] Part 2: Trace and implement Dijkstra's algorithm, then compare the two.
+- [x] Part 1: Trace and implement Prim's algorithm.
+- [x] Part 2: Trace and implement Dijkstra's algorithm, then compare the two.
 
 Vertices are numbered `0` through `n - 1`. Each entry in `graph[u]` is a
 pair `(v, weight)`. For an undirected edge, both directions appear in the
@@ -117,14 +117,14 @@ using its two endpoint labels.
 
 | Vertex removed | Edge added | `key[D]` | `key[E]` |
 |---|---|---|---|
-| `B` | TODO | TODO | TODO |
-| `C` | TODO | TODO | TODO |
-| `D` | TODO | TODO | TODO |
+| `B` | `A--B` | 4 | ∞ |
+| `C` | `B--C` | 4 | 6 |
+| `D` | `B--D` | 4 | 6 |
 
-1. Which vertex becomes `C`'s parent, and what causes the change? 
+1. Which vertex becomes `C`'s parent, and what causes the change? **B**, because `B--C` has weight 1, below the old key of 3.
 
 
-2. After removing `E`, what are the tree's four edges and total weight? 
+2. After removing `E`, what are the tree's four edges and total weight? `A--B, B--C, B--D, C--E`. Total: `2 + 1 + 4 + 6 = 13`.
 
 
 
@@ -199,14 +199,14 @@ after each check, including checks that leave them unchanged.
 
 | Edge checked | Candidate | Distance of `v` | Parent of `v` |
 |---|---|---|---|
-| `B -> C` | TODO | TODO | TODO |
-| `C -> D` | TODO | TODO | TODO |
-| `C -> E` | TODO | TODO | TODO |
-| `D -> E` | TODO | TODO | TODO |
+| `B -> C` | `2 + 1 = 3` | 3 | A |
+| `C -> D` | `3 + 5 = 8` | 6 | B |
+| `C -> E` | `3 + 6 = 9` | 9 | C |
+| `D -> E` | `6 + 7 = 13` | 9 | C |
 
 Give the final distance array and the shortest path from `A` to `E`:
 
- **TODO**
+ `[0, 2, 3, 6, 9]`. Path: `A -> C -> E`.
 
 ### 2.2 Implementation
 
@@ -223,11 +223,15 @@ undirected graphs, including graphs with unreachable vertices.
    `C`'s parent under each algorithm? What quantity does each algorithm
    minimize? 
 
+   Prim chooses B to minimize total tree weight. Dijkstra chooses A to minimize distance from A.
+
 
 2. Consider the directed edges `S -> A: 2`, `S -> B: 5`, and `B -> A: -4`.
    Starting from `S`, which distance does Dijkstra finalize too early?
    Give the actual shortest distance and explain why the negative edge
    causes a problem.
+
+   Dijkstra finalizes A at 2, but `S -> B -> A` costs 1. A negative edge can improve a distance after finalization.
 
 
 3. Let `V` and `E` be the numbers of vertices and edges. For the provided
@@ -237,6 +241,8 @@ undirected graphs, including graphs with unreachable vertices.
    auxiliary space bounds. Exclude the input graph from space. What is
    the time bound if finding the minimum instead scans an unsorted array
    of vertices?
+
+   Each algorithm makes at most V removals and O(E) decreases. Heap time is O((V + E) log V), with O(V) extra space. An unsorted queue costs O(V² + E) time.
 
 
 ---

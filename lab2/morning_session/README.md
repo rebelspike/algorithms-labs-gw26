@@ -24,11 +24,11 @@ Lomuto partitioning only.
 | `heapsort_practice.py` | Implement `min_heapify_down` and complete `heap_sort`; heap construction is provided |
 | `lab_checks.py` | Provided checks; do not edit |
 
-- [ ] Part 1: Bubble Sort and Insertion Sort traces and short answers.
-- [ ] Part 2: Lomuto trace, partition implementation, and short answers.
-- [ ] Part 3: Merge Sort trace, merge implementation, and short answer.
-- [ ] Part 4: Heap representation, sift-down trace, and Heapsort implementation.
-- [ ] Run all three practice files and resolve all failed checks.
+- [x] Part 1: Bubble Sort and Insertion Sort traces and short answers.
+- [x] Part 2: Lomuto trace, partition implementation, and short answers.
+- [x] Part 3: Merge Sort trace, merge implementation, and short answer.
+- [x] Part 4: Heap representation, sift-down trace, and Heapsort implementation.
+- [x] Run all three practice files and resolve all failed checks.
 
 Keep the function names and parameters unchanged. Do not use `sorted`,
 `list.sort`, or `heapq` to implement the required functions. The provided checks
@@ -78,19 +78,21 @@ not just their indices. The array state is the state after that comparison.
 
 | Pass | `j` | Values compared | Swap or keep? | Array afterward |
 |---|---|---|---|---|
-| 2 | 0 | TODO | TODO | TODO |
-| 2 | 1 | TODO | TODO | TODO |
-| 2 | 2 | TODO | TODO | TODO |
-| 2 | 3 | TODO | TODO | TODO |
-| 3 | 0 | TODO | TODO | TODO |
-| 3 | 1 | TODO | TODO | TODO |
-| 3 | 2 | TODO | TODO | TODO |
-| 4 | 0 | TODO | TODO | TODO |
-| 4 | 1 | TODO | TODO | TODO |
+| 2 | 0 | `2 > 5` | Keep | `[2, 5, 1, 5, 6, 9]` |
+| 2 | 1 | `5 > 1` | Swap | `[2, 1, 5, 5, 6, 9]` |
+| 2 | 2 | `5 > 5` | Keep | `[2, 1, 5, 5, 6, 9]` |
+| 2 | 3 | `5 > 6` | Keep | `[2, 1, 5, 5, 6, 9]` |
+| 3 | 0 | `2 > 1` | Swap | `[1, 2, 5, 5, 6, 9]` |
+| 3 | 1 | `2 > 5` | Keep | `[1, 2, 5, 5, 6, 9]` |
+| 3 | 2 | `5 > 5` | Keep | `[1, 2, 5, 5, 6, 9]` |
+| 4 | 0 | `1 > 2` | Keep | `[1, 2, 5, 5, 6, 9]` |
+| 4 | 1 | `2 > 5` | Keep | `[1, 2, 5, 5, 6, 9]` |
 
 Record the sorted suffix guaranteed after each pass, the total comparisons,
 and the total swaps. Why does the algorithm stop after Pass 4 even though the
 outer loop permits more passes?
+
+Suffixes: `[9]`, `[6, 9]`, `[5, 6, 9]`, `[5, 5, 6, 9]`. There were 14 comparisons and 6 swaps. Pass 4 made no swaps, so the array was sorted.
 
 ### 1.2 Insertion Sort: trace only
 
@@ -117,11 +119,13 @@ stops at the index check, so no further element comparison occurs.
 | `i` | Key | Element comparisons in order | Elements shifted | Insertion index | Array after insertion |
 |---|---|---|---|---|---|
 | 1 | 3 | `7 > 3` (true) | 7 | 0 | `[3, 7, 5, 8, 2]` |
-| 2 | 5 | TODO | TODO | TODO | TODO |
-| 3 | 8 | TODO | TODO | TODO | TODO |
-| 4 | 2 | TODO | TODO | TODO | TODO |
+| 2 | 5 | `7 > 5` (true), `3 > 5` (false) | 7 | 1 | `[3, 5, 7, 8, 2]` |
+| 3 | 8 | `7 > 8` (false) | None | 3 | `[3, 5, 7, 8, 2]` |
+| 4 | 2 | `8 > 2`, `7 > 2`, `5 > 2`, `3 > 2` (all true) | 8, 7, 5, 3 | 0 | `[2, 3, 5, 7, 8]` |
 
 Record the total comparisons and total shifts.
+
+Total: 8 comparisons and 6 shifts.
 
 ### 1.3 Short answers
 
@@ -133,9 +137,13 @@ comparing only their numeric values.
 and Insertion Sort each take O(n) time. What happens to Bubble Sort's best-case
 time if you remove its early-exit check?
 
+Bubble Sort makes one pass with no swaps. Insertion Sort makes one failed comparison per item. Without the early exit, Bubble Sort takes Θ(n²) even on sorted input.
+
 **TODO 1.3B:** Why do the strict `>` comparisons preserve stability? If Bubble
 Sort uses `>=` instead, does it still sort correctly? Is it still stable? Use
 `[5A, 5B]` to explain.
+
+Strict comparisons preserve the order of equal keys. Using `>=` still sorts by value, but it swaps `[5A, 5B]` to `[5B, 5A]`, breaking stability.
 
 ## Part 2: Lomuto Partition and Quicksort
 
@@ -181,15 +189,17 @@ A swap with the same index is allowed and leaves the array unchanged.
 |---|---|---|---|---|---|
 | Initial | N/A | N/A | None | -1 | `[2, 8, 7, 1, 3, 5, 6, 4]` |
 | 0 | 2 | Yes | 0 and 0 | 0 | `[2, 8, 7, 1, 3, 5, 6, 4]` |
-| 1 | TODO | TODO | TODO | TODO | TODO |
-| 2 | TODO | TODO | TODO | TODO | TODO |
-| 3 | TODO | TODO | TODO | TODO | TODO |
-| 4 | TODO | TODO | TODO | TODO | TODO |
-| 5 | TODO | TODO | TODO | TODO | TODO |
-| 6 | TODO | TODO | TODO | TODO | TODO |
-| Final pivot swap | N/A | N/A | TODO | N/A | TODO |
+| 1 | 8 | No | None | 0 | `[2, 8, 7, 1, 3, 5, 6, 4]` |
+| 2 | 7 | No | None | 0 | `[2, 8, 7, 1, 3, 5, 6, 4]` |
+| 3 | 1 | Yes | 1 and 3 | 1 | `[2, 1, 7, 8, 3, 5, 6, 4]` |
+| 4 | 3 | Yes | 2 and 4 | 2 | `[2, 1, 3, 8, 7, 5, 6, 4]` |
+| 5 | 5 | No | None | 2 | `[2, 1, 3, 8, 7, 5, 6, 4]` |
+| 6 | 6 | No | None | 2 | `[2, 1, 3, 8, 7, 5, 6, 4]` |
+| Final pivot swap | N/A | N/A | 3 and 7 | N/A | `[2, 1, 3, 4, 7, 5, 6, 8]` |
 
 Record the returned pivot index and the left and right subarrays.
+
+Pivot index: `3`. Left: `[2, 1, 3]`. Right: `[7, 5, 6, 8]`.
 
 ### 2.2 Implement partitioning
 
@@ -209,10 +219,14 @@ python3 quicksort_practice.py
 **TODO 2.3A:** Why is the pivot excluded from the scanning loop? Why do we need
 the final swap?
 
+The pivot stays at the end during scanning. The final swap puts it between the two partitions.
+
 **TODO 2.3B:** For `[5, 5, 5, 5, 5]`, find the final `i`, returned pivot index,
 and sizes of the two recursive subproblems. Explain why repeating this split
 leads to O(n²) Quicksort time. What split occurs on ascending, distinct values
 when the last element is always chosen as pivot?
+
+Final `i = 3`, pivot index `4`, sizes `4` and `0`. Repeated splits of sizes `n-1` and `0` take Θ(n²). Ascending distinct values give the same split.
 
 ## Part 3: Merge Sort
 
@@ -247,6 +261,8 @@ MERGE(left, right)
 **TODO 3.1A:** Start with `[7, 2, 6, 3]`. Write the two halves, the single-element
 lists, the two sorted pairs, and the final sorted list.
 
+Halves: `[7, 2]`, `[6, 3]`. Singletons: `[7]`, `[2]`, `[6]`, `[3]`. Sorted pairs: `[2, 7]`, `[3, 6]`. Final: `[2, 3, 6, 7]`.
+
 Worked merge example: merging `[2, 7]` and `[3, 6]` takes 2, then 3, then 6.
 The right list is exhausted, so the remaining 7 is appended.
 
@@ -256,12 +272,14 @@ list on equal values. `i` and `j` below are their values before the comparison.
 | `i` | `j` | Values compared | Take from left or right? | Result so far |
 |---|---|---|---|---|
 | 0 | 0 | 2 and 1 | Right | `[1]` |
-| TODO | TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO | TODO |
+| 0 | 1 | 2 and 5 | Left | `[1, 2]` |
+| 1 | 1 | 5 and 5 | Left | `[1, 2, 5]` |
+| 2 | 1 | 8 and 5 | Right | `[1, 2, 5, 5]` |
+| 2 | 2 | 8 and 9 | Left | `[1, 2, 5, 5, 8]` |
 
 Which list has elements remaining, and what is appended after the loop?
+
+The right list has `9` left. Append it to get `[1, 2, 5, 5, 8, 9]`.
 
 ### 3.2 Implement merging
 
@@ -281,6 +299,8 @@ python3 mergesort_practice.py
 **TODO 3.2A:** Why must `merge` copy the remaining elements after one input is
 exhausted? What goes wrong if the function returns immediately after its main
 comparison loop?
+
+The remaining items are already sorted and belong at the end. Returning early would drop them.
 
 For context, merging n total elements takes O(n) time. Merge Sort has O(log n)
 splitting levels and O(n) merging work per level, giving O(n log n) time.
@@ -319,6 +339,8 @@ For `[4, 10, 8, 30, 15, 20, 16]`, the levels are:
 value of index 6, and all leaf indices. Is this a min-heap? Explain using the
 parent-child comparisons, not whether the list looks sorted.
 
+Index 1 has children 3 (30) and 4 (15). Index 6 has parent 2 (8). Leaves: 3, 4, 5, 6. Yes, every parent is at most its children.
+
 ### 4.2 Restore the heap with sift-down
 
 Sift-down repairs a node that may be larger than one of its children.
@@ -345,6 +367,8 @@ MIN-HEAPIFY-DOWN(arr, i, heap_size)
 **TODO 4.2A:** Trace sift-down on `[25, 10, 8, 30, 15, 20, 16]`, starting at
 `i = 0`, with `heap_size = 7`. Record each swap and resulting array. Explain
 why the smaller child must be chosen, and why the process stops.
+
+Swap indices 0 and 2: `[8, 10, 25, 30, 15, 20, 16]`. Swap 2 and 6: `[8, 10, 16, 30, 15, 20, 25]`. Choosing the smaller child keeps the new parent below both children. Index 6 is a leaf.
 
 **TODO 4.2B:** Implement `min_heapify_down` in `heapsort_practice.py`. Modify the
 list in place and return `None`. The suffix starting at `heap_size` is outside
@@ -386,6 +410,8 @@ python3 heapsort_practice.py
 one Heapsort extraction: swap the root with the last active element, reduce
 the active heap size, and sift down. Record the full array, active heap size,
 and sorted suffix afterward. Why must sift-down exclude that suffix?
+
+Swap 4 and 16: `[16, 10, 8, 30, 15, 20, 4]`. Sift down with size 6: `[8, 10, 16, 30, 15, 20, 4]`. The suffix `[4]` is already in its final position.
 
 Heap construction takes O(n) time. Each extraction uses at most O(log n)
 sift-down work, so Heapsort takes O(n log n) time overall. The iterative

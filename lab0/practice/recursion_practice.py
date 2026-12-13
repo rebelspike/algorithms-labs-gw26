@@ -6,10 +6,9 @@ def factorial(n):
     if n < 0:
         raise ValueError("factorial is not defined for negative integers")
 
-    # TODO: Add the base case. Remember that 0! is 1.
-
-    # TODO: Return n multiplied by factorial(n - 1).
-    raise NotImplementedError("Complete factorial")
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
 
 
 def main():

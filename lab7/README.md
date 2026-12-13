@@ -85,7 +85,7 @@ occurs. Record where $j$ stops and whether you add $s$ to the results.
 |---|---|---|---|
 | 1 | `1` | 0 | No |
 | 2 | `2, 3` | 1 | No |
-| 4 | `4, 5, 6` | 2 | No |
+| 4 | `4, 5` | 1 | No |
 | 5 | `5, 6, 7` | 3 | Yes |
 
 ### 1.2 Implementation
@@ -201,8 +201,8 @@ hash comparisons and character checks.
 
 | Case | Build hashes | Search | Total |
 |---|---|---|---|
-| Best | Θ(m) | Θ(n) | Θ(n + m) |
-| Worst | Θ(m) | Θ(nm) | Θ(nm) |
+| Best | Θ(m) | Θ(n − m + 1) | Θ(n) |
+| Worst | Θ(m) | Θ(m(n − m + 1)) | Θ(m(n − m + 1)) |
 
 In the best case, no window needs character checks because every hash differs from the pattern hash. In the worst case, all `n - m + 1` windows need checks, and each checks `m` characters before confirming its match.
 

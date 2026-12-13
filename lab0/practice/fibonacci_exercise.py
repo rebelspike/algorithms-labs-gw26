@@ -5,10 +5,9 @@ def fibonacci(n):
     if n < 0:
         raise ValueError("Fibonacci is not defined for negative integers")
 
-    # TODO: Add the base case. Note: Fib(0) is 0; Fib(1) is 1; Fib(2) is 1, so on.
-
-    # TODO: Return fibonacci: 
-    raise NotImplementedError("Complete fibonacci")
+    if n < 2:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
 
 
 def main():
@@ -19,6 +18,7 @@ def main():
     # See what happens when you try this:
     # print(f"Fib(50) = {fibonacci(50)}")  # Expected: 12,586,269,025 (Python can handle this number)
     
+    # Repeated subproblems take exponential time. Memoization takes linear time.
     # Why does it happen? What is the time complexity of this implementation? How can we improve it?
 
 

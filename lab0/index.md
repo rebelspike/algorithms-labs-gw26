@@ -70,6 +70,8 @@ Use `python3 hello.py` on a system where the interpreter command is `python3`. Y
 {: .setup }
 > Your setup is ready when the terminal prints `Hello, algorithms!` and exits without an error.
 
+The lab’s `hello.py` prints `Hello, algorithms!`.
+
 ### What is `pip`?
 
 `pip` is Python's package installer. It downloads and installs libraries that are not part of Python's standard library. Check that it is available with:
@@ -134,6 +136,8 @@ python lab0/examples/addition.py
 {: .exercise }
 > Open [`addition_practice.py`]({{ '/lab0/practice/addition_practice.py' | relative_url }}). Replace the `TODO` items so the program adds `a` and `b`, stores the answer in `result`, and prints it. Then change the operation to multiplication and run the file again.
 
+Output: `16` for addition and `48` for multiplication.
+
 ### A first recursive function
 
 A recursive function calls itself. It needs a **base case** that returns without another recursive call, and each recursive call must move toward that case. Here is factorial, where `n!` is the product of the integers from `n` down to `1`:
@@ -160,6 +164,8 @@ python lab0/examples/recursion.py
 
 {: .exercise }
 > Complete the base case and recursive return in [`recursion_practice.py`]({{ '/lab0/practice/recursion_practice.py' | relative_url }}). Run it and confirm that `factorial(3)` is `6` and `factorial(5)` is `120`.
+
+Both results match: `3! = 6` and `5! = 120`.
 
 ---
 
@@ -269,6 +275,17 @@ The gray area in each frame in the diagram represents bookkeeping information us
 {: .exercise }
 > **In-Class Exercise 1.** On paper, show what happens when the program computes 4<sup>3</sup>. Draw the stack at each step.
 
+Stack frames, bottom to top:
+
+```text
+[power(4, 3)]
+[power(4, 3), power(4, 2)]
+[power(4, 3), power(4, 2), power(4, 1)]
+[power(4, 3), power(4, 2), power(4, 1), power(4, 0)]
+```
+
+As the stack unwinds, the frames return 1, 4, 16, and 64.
+
 The recursive function can be written more compactly:
 
 ```python
@@ -282,6 +299,13 @@ This shorter form does not change the execution; it only makes the code more com
 
 {: .exercise }
 > **In-Class Exercise 2.** Implement a recursive function that computes the sum of the first `n` positive integers. For example, `sum_first(4)` should return `10`.
+
+```python
+def sum_first(n):
+    if n == 0:
+        return 0
+    return n + sum_first(n - 1)
+```
 
 ### Factorial
 
@@ -305,6 +329,20 @@ print(f"5! x 3! = {factorial(3) * factorial(5)}")
 
 {: .exercise }
 > **In-Class Exercise 3.** Add the kind of indented tracing used in the power example. Add a `level` parameter, print when a call begins, and print the result just before each call returns.
+
+```python
+def factorial(n, level=0):
+    indent = "  " * level
+    print(f"{indent}Enter factorial({n})")
+    if n == 0:
+        result = 1
+    else:
+        result = n * factorial(n - 1, level + 1)
+    print(f"{indent}Return {result}")
+    return result
+
+print(factorial(3))
+```
 
 ### Which parameter controls the recursion?
 
@@ -345,6 +383,8 @@ print(f"2^8 = {power(8)}")
 {: .exercise }
 > **In-Class Exercise 4.** Run the program and explain why making `a` global does not change the returned powers.
 
+The results are 9, 81, and 256. Every call uses the same unchanged base `a`, while its own `b` controls recursion.
+
 Next, make the controlling value `b` global too:
 
 ```python
@@ -379,6 +419,8 @@ print(f"2^8 = {power()}")
 
 {: .exercise }
 > **In-Class Exercise 5.** Run this parameterless version and explain its output. In particular, follow the single global `b` while calls return, and compare it with the separate `b` value stored in each stack frame of the parameterized version.
+
+The powers still return 9, 81, and 256. The global `b` stays at 0 during unwinding, so every intermediate label shows an exponent of 0. A parameterized call retains its own exponent.
 
 ---
 
@@ -429,6 +471,8 @@ Notice the following:
 {: .exercise }
 > **In-Class Exercise 6.** What happens if the two `if` statements are switched so the program accesses `values[index]` before checking whether `index` is outside the list? Test a value that is not present and explain the error.
 
+Searching for 9 in `[1, 2]` with the checks reversed raises `IndexError` when `index` reaches 2.
+
 ### Palindrome checking
 
 Use this idea to test whether a string is a palindrome: if its first and last characters match, then the string left after removing those characters must itself be a palindrome.
@@ -455,6 +499,17 @@ The return value here is a string. The function could instead return `True` or `
 
 {: .exercise }
 > **In-Class Exercise 7.** Rewrite `check_palindrome()` so it works on a list of individual characters, such as `['r', 'e', 'd', 'd', 'e', 'r']`, rather than on a string.
+
+```python
+def check_palindrome(chars):
+    if len(chars) <= 1:
+        return "is a palindrome"
+    if chars[0] != chars[-1]:
+        return "is not a palindrome"
+    return check_palindrome(chars[1:-1])
+
+print(check_palindrome(["r", "e", "d", "d", "e", "r"]))
+```
 
 ---
 
@@ -671,6 +726,8 @@ The recursive function `count_paths()` makes two recursive calls:
 {: .exercise }
 > **In-Class Exercise 8.** Why must the base-case condition use `or`? What happens if it is replaced by `and`? Then determine how many shortest paths connect the corner of Park and 55th to the corner of 2nd and 50th.
 
+If either coordinate is zero, one straight path remains. Using `and` lets a coordinate become negative before stopping. With 5 street steps and 3 avenue steps, there are $\binom{8}{3} = 56$ shortest paths.
+
 Next, print the different paths. For `(2, 2)` to `(0, 0)`, the output should be:
 
 ```text
@@ -721,6 +778,27 @@ The path is represented by a string that grows as the recursion moves downward. 
 
 {: .exercise }
 > **In-Class Exercise 9.** Modify the program so it labels its output `Path #1:`, `Path #2:`, and so on.
+
+```python
+def print_paths(rows, cols):
+    number = 0
+
+    def visit(r, c, path):
+        nonlocal number
+        path = path + [f"[{r},{c}]"]
+        if r == 0 and c == 0:
+            number += 1
+            print(f"Path #{number}: " + " -> ".join(path))
+            return
+        if r > 0:
+            visit(r - 1, c, path)
+        if c > 0:
+            visit(r, c - 1, path)
+
+    visit(rows, cols, [])
+
+print_paths(2, 2)
+```
 
 ---
 
@@ -799,6 +877,8 @@ For `n = 5`, the function is called `9` times. For `n = 20`, it is called `13,52
 {: .exercise }
 > **In-Class Exercise 10.** Before continuing, explain why the recursive version makes so many calls.
 
+Both branches repeatedly evaluate the same smaller Fibonacci values. Without caching, this produces exponentially many calls.
+
 To avoid repeated work, store values after computing them. When a previously computed value is needed, read it from the list rather than making the same recursive call again.
 
 ```python
@@ -854,6 +934,30 @@ def fibonacci(n):
 
 {: .exercise }
 > **In-Class Exercise 11.** Add a call counter to the recursive Manhattan-path program. Then store previously computed path counts and see how much this reduces the number of recursive calls.
+
+```python
+def measure_paths(rows, cols, memoize):
+    calls = 0
+    cache = {}
+
+    def count(r, c):
+        nonlocal calls
+        calls += 1
+        if (r, c) in cache:
+            return cache[r, c]
+        if r == 0 or c == 0:
+            total = 1
+        else:
+            total = count(r - 1, c) + count(r, c - 1)
+        if memoize:
+            cache[r, c] = total
+        return total
+
+    return count(rows, cols), calls
+
+print(measure_paths(5, 3, False))  # (56, 111)
+print(measure_paths(5, 3, True))   # (56, 31)
+```
 
 ---
 

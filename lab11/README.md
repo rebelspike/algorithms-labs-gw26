@@ -24,9 +24,9 @@ also cover maximum flow from the November 12 lecture.
 | `network_flow.py` | One implementation TODO (Part 3) |
 | `lab_checks.py` | Provided checks |
 
-- [ ] Build the knapsack table and recover the selected items.
-- [ ] Build the LCS table and recover a common subsequence.
-- [ ] Find a maximum flow and the matching minimum cut.
+- [x] Build the knapsack table and recover the selected items.
+- [x] Build the LCS table and recover a common subsequence.
+- [x] Find a maximum flow and the matching minimum cut.
 
 ### From recursion to a table
 
@@ -101,13 +101,13 @@ skipping the item, the value for taking it, and the resulting cell value.
 
 | Cell | Skip | Take | Result |
 |---|---|---|---|
-| `dp[2][5]` | TODO | TODO | TODO |
-| `dp[2][10]` | TODO | TODO | TODO |
-| `dp[3][10]` | TODO | TODO | TODO |
+| `dp[2][5]` | 0 | `20 + 0 = 20` | 20 |
+| `dp[2][10]` | 30 | `20 + 0 = 20` | 30 |
+| `dp[3][10]` | 30 | `20 + 20 = 40` | 40 |
 
 Which items produce the final answer? Give their total weight and value.
 
-**TODO**
+Items 2 and 3 (indices 1 and 2). Total weight 10, total value 40.
 
 ### Recover the selected items
 
@@ -143,18 +143,18 @@ Keep all inputs unchanged.
 1.  Derive the time and space bounds for building the table in terms of `n`
     and `W`. Give the traceback time separately.
 
-    **TODO**
+    Table time and space are Θ((n + 1)(W + 1)). Traceback takes Θ(n) time.
 
 2.  A positive capacity stored in `b` binary bits can be as large as
     `2^b - 1`. Why is the table algorithm called *pseudo-polynomial*? What
     happens to its number of columns as `b` grows?
 
-    **TODO**
+    The table is polynomial in the numeric capacity W. Its W + 1 columns can grow to 2^b, exponential in the bit count.
 
 3.  Memoization would instead start at `dp[n][W]` and save only the cells
     that the recursion reaches. Give one advantage of each approach.
 
-    **TODO**
+    Memoization can skip unreachable states. Tabulation uses simple loops and avoids a recursion stack.
 
 ---
 
@@ -229,7 +229,7 @@ made, and any character recorded. Stop when either index reaches zero.
 Give the final subsequence. Explain the move from `(3, 4)` using the two
 neighboring values.
 
-**TODO**
+`(4, 5)` diagonal, record B → `(3, 4)` left → `(3, 3)` diagonal, record C → `(2, 2)` left → `(2, 1)` diagonal, record B → `(1, 0)` stop. The subsequence is `BCB`. At `(3, 4)`, the left value is 2 and the upper value is 1.
 
 ### 2.2 Implementation and analysis
 
@@ -244,12 +244,12 @@ Empty input strings are valid and have an empty LCS. Keep inputs unchanged.
 1.  For strings of lengths `m` and `n`, derive the table's time and space
     bounds and the traceback time.
 
-    **TODO**
+    Table time and space are Θ((m + 1)(n + 1)). Traceback takes O(m + n) time.
 
 2.  If we only needed the length, which rows would we need to keep while
     computing a new row?
 
-    **TODO**
+    Keep only the previous row and the current row.
 
 ---
 
@@ -321,14 +321,14 @@ Use the lecture network with `s = 0`, `A = 1`, `B = 2`, and `t = 3`:
 | Round | Path | Bottleneck | Total flow |
 |---|---|---|---|
 | 1 | `s -> A -> t` | 7 | 7 |
-| 2 | TODO | TODO | TODO |
-| 3 | TODO | TODO | TODO |
+| 2 | `s -> B -> t` | 8 | 15 |
+| 3 | `s -> A -> B -> t` | 2 | 17 |
 
 After round 3, BFS cannot reach `t`. Which vertices can it reach? Use them
 as `S`. List the edges from `S` to `T` and add their capacities. How does
 this compare with the total flow?
 
-**TODO**
+`S = {s, A, B}` and `T = {t}`. The cut edges `A -> t` and `B -> t` have capacity 7 + 10 = 17, equal to the total flow.
 
 ### 3.2 Implementation and analysis
 
@@ -341,19 +341,19 @@ flow matrix. Keep `capacity` unchanged.
 1.  Why do we add `b` to `residual[v][u]`? What can go wrong without
     backward edges?
 
-    **TODO**
+    The backward edge allows existing flow to be canceled or rerouted. Without it, the algorithm can get stuck below maximum flow.
 
 2.  Consider the diamond network with `s -> A`, `s -> B`, `A -> t`, and
     `B -> t`, each with capacity `C`, plus `A -> B` with capacity 1. How
     many rounds does Edmonds–Karp take? Why could a version that picks *any*
     augmenting path take `2C` rounds?
 
-    **TODO**
+    Edmonds–Karp uses two rounds of C units. Alternating paths through `A -> B` and its residual reverse edge can send one unit per round for 2C rounds.
 
 3.  Edmonds–Karp performs `O(VE)` rounds, and each call to `bfs_path` may
     scan the whole matrix. Give the total running time.
 
-    **TODO**
+    O(V³E) time, since each of O(VE) BFS rounds scans up to V² entries.
 
 ---
 

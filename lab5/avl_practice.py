@@ -167,7 +167,7 @@ def rotate_right_left(tree, z):
 
 def avl_delete(tree, key):
     """
-    TODO 3.1: Implement AVL deletion with rebalancing.
+    Delete a key and restore AVL balance.
 
     Steps:
     1. Locate the node to delete (z).
@@ -221,6 +221,7 @@ def avl_delete(tree, key):
     current = rebalance_from
     while current is not None:
         update_height(current)
+        ancestor = current.parent
         bf = balance_factor(current)
 
         if bf > 1:  # Left-heavy
@@ -234,7 +235,7 @@ def avl_delete(tree, key):
             else:
                 rotate_right_left(tree, current)
 
-        current = current.parent
+        current = ancestor
 
     return z
 
@@ -269,7 +270,7 @@ def check_avl_property(node):
 if __name__ == "__main__":
     # Quick manual test
     tree = Tree()
-    keys = [30, 10, 20]
+    keys = [20, 10, 30]
     for k in keys:
         node = Node(k)
         if tree.root is None:

@@ -8,8 +8,14 @@ def lomuto_partition(arr, low, high):
   Choose arr[high] as pivot. Values to its left must be <= pivot;
   values to its right must be > pivot. Preserve values outside the range.
   """
-  # TODO 2.2: Translate the README's Lomuto pseudocode.
-  raise NotImplementedError("Complete lomuto_partition")
+  pivot = arr[high]
+  i = low - 1
+  for j in range(low, high):
+    if arr[j] <= pivot:
+      i += 1
+      arr[i], arr[j] = arr[j], arr[i]
+  arr[i + 1], arr[high] = arr[high], arr[i + 1]
+  return i + 1
 
 
 def quick_sort(arr, low=0, high=None):
@@ -24,5 +30,5 @@ def quick_sort(arr, low=0, high=None):
 
 
 if __name__ == "__main__":
-  from lab2.morning_session.lab2.lab_checks import check_quicksort
+  from lab_checks import check_quicksort
   raise SystemExit(check_quicksort(lomuto_partition, quick_sort))
